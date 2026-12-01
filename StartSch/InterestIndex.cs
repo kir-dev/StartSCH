@@ -55,7 +55,10 @@ public class InterestIndex
 
     public List<Interest> GetInterests(IEnumerable<int> interestIds)
     {
-        return interestIds.Select(id => _interests[id]).ToList();
+        return interestIds
+            .Where(_interests.ContainsKey)
+            .Select(id => _interests[id])
+            .ToList();
     }
 
     public List<Category> GetDefaultCategories()

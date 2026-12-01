@@ -26,6 +26,7 @@ public class Event : ICreatedUpdated, IEventNode
 
     public List<Event> Children { get; } = [];
     public List<Post> Posts { get; } = [];
+    public List<EventInterest> Interests { get; } = [];
     
     public class DbConfiguration : IEntityTypeConfiguration<Event>
     {

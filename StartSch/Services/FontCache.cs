@@ -54,6 +54,7 @@ public class FontCache
                 "close",
                 "co_present",
                 "code",
+                "confirmation_number",
                 "content_copy",
                 "delete",
                 "drone",

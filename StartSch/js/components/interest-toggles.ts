@@ -18,9 +18,11 @@ enum InterestType {
     EmailWhenOrderingStartedInCategory = "EmailWhenOrderingStartedInCategory",
     EmailWhenPostPublishedForEvent = "EmailWhenPostPublishedForEvent",
     EmailWhenPostPublishedInCategory = "EmailWhenPostPublishedInCategory",
+    EmailWhenTicketSalesStartedForEvent = "EmailWhenTicketSalesStartedForEvent",
     PushWhenOrderingStartedInCategory = "PushWhenOrderingStartedInCategory",
     PushWhenPostPublishedForEvent = "PushWhenPostPublishedForEvent",
     PushWhenPostPublishedInCategory = "PushWhenPostPublishedInCategory",
+    PushWhenTicketSalesStartedForEvent = "PushWhenTicketSalesStartedForEvent",
 }
 
 interface InterestDescription {

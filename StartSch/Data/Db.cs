@@ -8,6 +8,7 @@ public class Db(DbContextOptions options) : DbContext(options), IDataProtectionK
     public DbSet<CachedIcsResponse> CachedIcsResponses => Set<CachedIcsResponse>();
     public DbSet<Category> Categories => Set<Category>();
     public DbSet<CategoryInclude> CategoryIncludes => Set<CategoryInclude>();
+    public DbSet<CinemaCityFilm> CinemaCityFilms => Set<CinemaCityFilm>();
     public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();
     public DbSet<Event> Events => Set<Event>();
     public DbSet<InterestSubscription> InterestSubscriptions => Set<InterestSubscription>();
@@ -29,13 +30,16 @@ public class Db(DbContextOptions options) : DbContext(options), IDataProtectionK
     public DbSet<EmailWhenOrderingStartedInCategory> EmailWhenOrderingStartedInCategory => Set<EmailWhenOrderingStartedInCategory>();
     public DbSet<EmailWhenPostPublishedForEvent> EmailWhenPostPublishedForEvent => Set<EmailWhenPostPublishedForEvent>();
     public DbSet<EmailWhenPostPublishedInCategory> EmailWhenPostPublishedInCategory => Set<EmailWhenPostPublishedInCategory>();
+    public DbSet<EmailWhenTicketSalesStartedForEvent> EmailWhenTicketSalesStartedForEvent => Set<EmailWhenTicketSalesStartedForEvent>();
     public DbSet<PushWhenOrderingStartedInCategory> PushWhenOrderingStartedInCategory => Set<PushWhenOrderingStartedInCategory>();
     public DbSet<PushWhenPostPublishedForEvent> PushWhenPostPublishedForEvent => Set<PushWhenPostPublishedForEvent>();
     public DbSet<PushWhenPostPublishedInCategory> PushWhenPostPublishedInCategory => Set<PushWhenPostPublishedInCategory>();
+    public DbSet<PushWhenTicketSalesStartedForEvent> PushWhenTicketSalesStartedForEvent => Set<PushWhenTicketSalesStartedForEvent>();
     
     public DbSet<BackgroundTask> BackgroundTasks => Set<BackgroundTask>();
     public DbSet<CreateOrderingStartedNotifications> CreateOrderingStartedNotifications => Set<CreateOrderingStartedNotifications>();
     public DbSet<CreatePostPublishedNotifications> CreatePostPublishedNotifications => Set<CreatePostPublishedNotifications>();
+    public DbSet<CreateTicketSalesStartedNotifications> CreateTicketSalesStartedNotifications => Set<CreateTicketSalesStartedNotifications>();
     public DbSet<SendEmail> SendEmails => Set<SendEmail>();
     public DbSet<EmailMessage> EmailMessages => Set<EmailMessage>();
     public DbSet<SendPushNotification> SendPushNotifications => Set<SendPushNotification>();

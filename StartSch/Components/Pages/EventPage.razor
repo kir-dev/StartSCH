@@ -51,6 +51,7 @@ else
         _event = await Db.Events
             .Include(e => e.Parent)
             .Include(e => e.EventCategories)
+            .Include(e => e.Interests)
             .FirstOrDefaultAsync(e => e.Id == EventId);
         StateHasChanged();
 
@@ -63,6 +64,7 @@ else
         await Db.Events
             .GetDescendants(_event.Id)
             .Include(e => e.EventCategories)
+            .Include(e => e.Interests)
             .LoadAsync();
         StateHasChanged();
 

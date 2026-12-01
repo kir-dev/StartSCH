@@ -1,0 +1,28 @@
+@inherits EmailTemplate
+
+<h1>@Film.Title</h1>
+
+<p>Megnyílt a jegyvásárlás erre a filmre a Cinema City oldalán!</p>
+
+@if (Film.ExternalUrl is { } url)
+{
+    <p>
+        <a href="@url">
+            Jegyvásárlás a Cinema City oldalán
+        </a>
+    </p>
+}
+
+<EmailFooter>
+    <a href="@BaseUrl/events/@Film.Id">
+        Nyisd meg ezt az eseményt StartSCH-n
+    </a>
+    vagy
+    <a href="@PreferencesUrl">
+        módosítsd az email beállításaidat
+    </a>.
+</EmailFooter>
+
+@code {
+    [Parameter, EditorRequired] public required CinemaCityFilm Film { get; set; }
+}

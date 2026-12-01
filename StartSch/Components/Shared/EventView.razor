@@ -1,3 +1,4 @@
+@using System.Text.Json
 @using Microsoft.Extensions.Options
 @inject IOptions<StartSchOptions> StartSchOptions
 
@@ -110,6 +111,7 @@
             EventViewVariant.Preview =>
                 @<div>
                     @RenderPincerOpeningDetails()
+                    @RenderEventInterests(compact: true)
                     <div class="html-content preview" style="max-height: 2lh; overflow-y: clip">
                         @((MarkupString)_textContent!.HtmlExcerpt)
                     </div>
@@ -117,6 +119,7 @@
             EventViewVariant.View =>
                 @<div>
                     @RenderPincerOpeningDetails()
+                    @RenderEventInterests(compact: false)
                     <div class="html-content">
                         @((MarkupString)_textContent!.HtmlContent)
                     </div>
@@ -137,7 +140,31 @@
                     <md-icon slot="icon">room_service</md-icon>
                     Rendelj!
                 </expressive-button>;
+        if (Event is CinemaCityFilm { TicketsAvailable: true, ExternalUrl: { } ticketUrl })
+            return
+                @<expressive-button
+                    class="small square filled"
+                    href="@ticketUrl">
+                    <md-icon slot="icon">confirmation_number</md-icon>
+                    Jegyvásárlás
+                </expressive-button>;
         return null;
+    }
+
+    private RenderFragment? RenderEventInterests(bool compact)
+    {
+        if (Event.Interests.Count == 0)
+            return null;
+        if (Event is CinemaCityFilm { TicketsAvailable: true })
+            return null;
+
+        string interestsJson = JsonSerializer.Serialize(
+            Event.Interests.Select(i => new { id = i.Id, name = i.GetType().Name })
+        );
+        return
+            @<div style="margin: .5rem 0">
+                <event-interest-toggles interests="@interestsJson" compact="@compact"></event-interest-toggles>
+            </div>;
     }
 
     private RenderFragment? RenderPincerOpeningDetails()
