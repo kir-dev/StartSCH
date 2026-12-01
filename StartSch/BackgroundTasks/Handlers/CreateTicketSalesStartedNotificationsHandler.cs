@@ -73,7 +73,7 @@ public class CreateTicketSalesStartedNotificationsHandler(
                 ), Utils.JsonSerializerOptions),
                 Topic = $"ticketSalesStarted{film.Id}",
                 Urgency = PushMessageUrgency.High,
-                ValidUntil = film.Start,
+                ValidUntil = film.Start > instant ? film.Start : null,
             };
 
             db.BackgroundTasks.AddRange(pushUserIds.Select(i =>
