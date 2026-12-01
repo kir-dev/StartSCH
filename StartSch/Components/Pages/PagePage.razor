@@ -133,6 +133,7 @@
         var events = await Db.Events
             .Where(e => eventIds.Contains(e.Id))
             .Include(e => e.EventCategories)
+            .Include(e => e.Interests)
             .OrderByDescending(e => e.Start)
             .ToListAsync();
 

@@ -15,7 +15,7 @@ namespace StartSch.Data.Migrations.Sqlite
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.7");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.11");
 
             modelBuilder.Entity("Microsoft.AspNetCore.DataProtection.EntityFrameworkCore.DataProtectionKey", b =>
                 {
@@ -46,7 +46,7 @@ namespace StartSch.Data.Migrations.Sqlite
 
                     b.Property<string>("Discriminator")
                         .IsRequired()
-                        .HasMaxLength(34)
+                        .HasMaxLength(55)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("WaitUntil")
@@ -214,7 +214,7 @@ namespace StartSch.Data.Migrations.Sqlite
 
                     b.Property<string>("Discriminator")
                         .IsRequired()
-                        .HasMaxLength(13)
+                        .HasMaxLength(21)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("End")
@@ -282,7 +282,7 @@ namespace StartSch.Data.Migrations.Sqlite
 
                     b.Property<string>("Discriminator")
                         .IsRequired()
-                        .HasMaxLength(34)
+                        .HasMaxLength(55)
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
@@ -596,6 +596,18 @@ namespace StartSch.Data.Migrations.Sqlite
                     b.HasDiscriminator().HasValue("CreatePostPublishedNotifications");
                 });
 
+            modelBuilder.Entity("StartSch.Data.CreateTicketSalesStartedNotifications", b =>
+                {
+                    b.HasBaseType("StartSch.Data.BackgroundTask");
+
+                    b.Property<int>("CinemaCityFilmId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasIndex("CinemaCityFilmId");
+
+                    b.HasDiscriminator().HasValue("CreateTicketSalesStartedNotifications");
+                });
+
             modelBuilder.Entity("StartSch.Data.SendEmail", b =>
                 {
                     b.HasBaseType("StartSch.Data.BackgroundTask");
@@ -661,6 +673,27 @@ namespace StartSch.Data.Migrations.Sqlite
                     b.HasIndex("PostId");
 
                     b.HasDiscriminator().HasValue("PostCollaborationRequest");
+                });
+
+            modelBuilder.Entity("StartSch.Data.CinemaCityFilm", b =>
+                {
+                    b.HasBaseType("StartSch.Data.Event");
+
+                    b.Property<string>("FilmId")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("ScreeningTimeFetched")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("TicketsAvailable")
+                        .HasColumnType("INTEGER");
+
+                    b.HasIndex("FilmId")
+                        .IsUnique();
+
+                    b.HasDiscriminator().HasValue("CinemaCityFilm");
                 });
 
             modelBuilder.Entity("StartSch.Data.PincerOpening", b =>
@@ -784,11 +817,25 @@ namespace StartSch.Data.Migrations.Sqlite
                     b.HasDiscriminator().HasValue("EmailWhenPostPublishedForEvent");
                 });
 
+            modelBuilder.Entity("StartSch.Data.EmailWhenTicketSalesStartedForEvent", b =>
+                {
+                    b.HasBaseType("StartSch.Data.EventInterest");
+
+                    b.HasDiscriminator().HasValue("EmailWhenTicketSalesStartedForEvent");
+                });
+
             modelBuilder.Entity("StartSch.Data.PushWhenPostPublishedForEvent", b =>
                 {
                     b.HasBaseType("StartSch.Data.EventInterest");
 
                     b.HasDiscriminator().HasValue("PushWhenPostPublishedForEvent");
+                });
+
+            modelBuilder.Entity("StartSch.Data.PushWhenTicketSalesStartedForEvent", b =>
+                {
+                    b.HasBaseType("StartSch.Data.EventInterest");
+
+                    b.HasDiscriminator().HasValue("PushWhenTicketSalesStartedForEvent");
                 });
 
             modelBuilder.Entity("StartSch.Data.ShowPostsForEvent", b =>
@@ -983,6 +1030,17 @@ namespace StartSch.Data.Migrations.Sqlite
                     b.Navigation("Post");
                 });
 
+            modelBuilder.Entity("StartSch.Data.CreateTicketSalesStartedNotifications", b =>
+                {
+                    b.HasOne("StartSch.Data.CinemaCityFilm", "CinemaCityFilm")
+                        .WithMany()
+                        .HasForeignKey("CinemaCityFilmId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CinemaCityFilm");
+                });
+
             modelBuilder.Entity("StartSch.Data.SendEmail", b =>
                 {
                     b.HasOne("StartSch.Data.EmailMessage", "Message")
@@ -1057,7 +1115,7 @@ namespace StartSch.Data.Migrations.Sqlite
             modelBuilder.Entity("StartSch.Data.EventInterest", b =>
                 {
                     b.HasOne("StartSch.Data.Event", "Event")
-                        .WithMany()
+                        .WithMany("Interests")
                         .HasForeignKey("EventId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -1079,6 +1137,8 @@ namespace StartSch.Data.Migrations.Sqlite
                     b.Navigation("Children");
 
                     b.Navigation("EventCategories");
+
+                    b.Navigation("Interests");
 
                     b.Navigation("Posts");
                 });

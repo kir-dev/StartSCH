@@ -18,7 +18,7 @@ namespace StartSch.Data.Migrations.Postgres
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.7")
+                .HasAnnotation("ProductVersion", "10.0.11")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -55,8 +55,8 @@ namespace StartSch.Data.Migrations.Postgres
 
                     b.Property<string>("Discriminator")
                         .IsRequired()
-                        .HasMaxLength(34)
-                        .HasColumnType("character varying(34)");
+                        .HasMaxLength(55)
+                        .HasColumnType("character varying(55)");
 
                     b.Property<Instant?>("WaitUntil")
                         .HasColumnType("timestamp with time zone");
@@ -231,8 +231,8 @@ namespace StartSch.Data.Migrations.Postgres
 
                     b.Property<string>("Discriminator")
                         .IsRequired()
-                        .HasMaxLength(13)
-                        .HasColumnType("character varying(13)");
+                        .HasMaxLength(21)
+                        .HasColumnType("character varying(21)");
 
                     b.Property<Instant?>("End")
                         .HasColumnType("timestamp with time zone");
@@ -300,8 +300,8 @@ namespace StartSch.Data.Migrations.Postgres
 
                     b.Property<string>("Discriminator")
                         .IsRequired()
-                        .HasMaxLength(34)
-                        .HasColumnType("character varying(34)");
+                        .HasMaxLength(55)
+                        .HasColumnType("character varying(55)");
 
                     b.HasKey("Id");
 
@@ -620,6 +620,18 @@ namespace StartSch.Data.Migrations.Postgres
                     b.HasDiscriminator().HasValue("CreatePostPublishedNotifications");
                 });
 
+            modelBuilder.Entity("StartSch.Data.CreateTicketSalesStartedNotifications", b =>
+                {
+                    b.HasBaseType("StartSch.Data.BackgroundTask");
+
+                    b.Property<int>("CinemaCityFilmId")
+                        .HasColumnType("integer");
+
+                    b.HasIndex("CinemaCityFilmId");
+
+                    b.HasDiscriminator().HasValue("CreateTicketSalesStartedNotifications");
+                });
+
             modelBuilder.Entity("StartSch.Data.SendEmail", b =>
                 {
                     b.HasBaseType("StartSch.Data.BackgroundTask");
@@ -685,6 +697,27 @@ namespace StartSch.Data.Migrations.Postgres
                     b.HasIndex("PostId");
 
                     b.HasDiscriminator().HasValue("PostCollaborationRequest");
+                });
+
+            modelBuilder.Entity("StartSch.Data.CinemaCityFilm", b =>
+                {
+                    b.HasBaseType("StartSch.Data.Event");
+
+                    b.Property<string>("FilmId")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<bool>("ScreeningTimeFetched")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("TicketsAvailable")
+                        .HasColumnType("boolean");
+
+                    b.HasIndex("FilmId")
+                        .IsUnique();
+
+                    b.HasDiscriminator().HasValue("CinemaCityFilm");
                 });
 
             modelBuilder.Entity("StartSch.Data.PincerOpening", b =>
@@ -808,11 +841,25 @@ namespace StartSch.Data.Migrations.Postgres
                     b.HasDiscriminator().HasValue("EmailWhenPostPublishedForEvent");
                 });
 
+            modelBuilder.Entity("StartSch.Data.EmailWhenTicketSalesStartedForEvent", b =>
+                {
+                    b.HasBaseType("StartSch.Data.EventInterest");
+
+                    b.HasDiscriminator().HasValue("EmailWhenTicketSalesStartedForEvent");
+                });
+
             modelBuilder.Entity("StartSch.Data.PushWhenPostPublishedForEvent", b =>
                 {
                     b.HasBaseType("StartSch.Data.EventInterest");
 
                     b.HasDiscriminator().HasValue("PushWhenPostPublishedForEvent");
+                });
+
+            modelBuilder.Entity("StartSch.Data.PushWhenTicketSalesStartedForEvent", b =>
+                {
+                    b.HasBaseType("StartSch.Data.EventInterest");
+
+                    b.HasDiscriminator().HasValue("PushWhenTicketSalesStartedForEvent");
                 });
 
             modelBuilder.Entity("StartSch.Data.ShowPostsForEvent", b =>
@@ -1007,6 +1054,17 @@ namespace StartSch.Data.Migrations.Postgres
                     b.Navigation("Post");
                 });
 
+            modelBuilder.Entity("StartSch.Data.CreateTicketSalesStartedNotifications", b =>
+                {
+                    b.HasOne("StartSch.Data.CinemaCityFilm", "CinemaCityFilm")
+                        .WithMany()
+                        .HasForeignKey("CinemaCityFilmId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CinemaCityFilm");
+                });
+
             modelBuilder.Entity("StartSch.Data.SendEmail", b =>
                 {
                     b.HasOne("StartSch.Data.EmailMessage", "Message")
@@ -1081,7 +1139,7 @@ namespace StartSch.Data.Migrations.Postgres
             modelBuilder.Entity("StartSch.Data.EventInterest", b =>
                 {
                     b.HasOne("StartSch.Data.Event", "Event")
-                        .WithMany()
+                        .WithMany("Interests")
                         .HasForeignKey("EventId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -1103,6 +1161,8 @@ namespace StartSch.Data.Migrations.Postgres
                     b.Navigation("Children");
 
                     b.Navigation("EventCategories");
+
+                    b.Navigation("Interests");
 
                     b.Navigation("Posts");
                 });

@@ -15,6 +15,7 @@ using StartSch.BackgroundTasks.Handlers;
 using StartSch.Components;
 using StartSch.Data;
 using StartSch.Data.Migrations;
+using StartSch.Modules.CinemaCity;
 using StartSch.Modules.Cmsch;
 using StartSch.Modules.EtkBmeHu;
 using StartSch.Modules.PortalVikBmeHu;
@@ -27,6 +28,7 @@ using StartSch.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 // Modules
+builder.AddModule<CinemaCityModule>();
 builder.AddModule<CmschModule>();
 builder.AddModule<EtkBmeHuModule>();
 builder.AddModule<PortalVikBmeHuModule>();
@@ -57,6 +59,8 @@ builder.Services
     .AddScopedBackgroundTaskHandler<CreateOrderingStartedNotifications, CreateOrderingStartedNotificationsHandler>(
         1, 1, true)
     .AddScopedBackgroundTaskHandler<CreatePostPublishedNotifications, CreatePostPublishedNotificationsHandler>(
+        1, 1, true)
+    .AddScopedBackgroundTaskHandler<CreateTicketSalesStartedNotifications, CreateTicketSalesStartedNotificationsHandler>(
         1, 1, true)
     ;
 

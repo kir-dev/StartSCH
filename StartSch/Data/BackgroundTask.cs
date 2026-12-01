@@ -36,6 +36,12 @@ public class CreatePostPublishedNotifications : BackgroundTask
     public Post Post { get; init; } = null!;
 }
 
+public class CreateTicketSalesStartedNotifications : BackgroundTask
+{
+    public int CinemaCityFilmId { get; init; }
+    public CinemaCityFilm CinemaCityFilm { get; init; } = null!;
+}
+
 public class SendEmail : BackgroundTask
 {
     public int UserId { get; init; }

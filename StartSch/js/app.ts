@@ -26,6 +26,7 @@ import "./components/category-popup";
 import "./components/connected-button-select";
 import "./components/connected-button-select-option";
 import "./components/email-input";
+import "./components/event-interest-toggles";
 import "./components/expressive-button";
 import "./components/interest-toggles";
 import "./components/login-and-return-button";

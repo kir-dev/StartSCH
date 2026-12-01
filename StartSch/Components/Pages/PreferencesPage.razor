@@ -1,5 +1,6 @@
 @page "/preferences"
 
+@using System.Text.Json
 @using StartSch.Services
 @using StartSch.Wasm
 
@@ -34,11 +35,29 @@
     <CategoryList Categories="@_followedCategories" Expanded />
 }
 
+@if (_followedEvents?.Count > 0)
+{
+    <h2 class="typescale-title-medium" style="margin-top: 1rem">Követett események</h2>
+    <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px">
+        @foreach (var ev in _followedEvents)
+        {
+            string interestsJson = JsonSerializer.Serialize(
+                ev.Interests.Select(i => new { id = i.Id, name = i.GetType().Name })
+            );
+            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+                <a href="/events/@ev.Id" class="typescale-title-small">@ev.Title</a>
+                <event-interest-toggles interests="@interestsJson" compact></event-interest-toggles>
+            </div>
+        }
+    </div>
+}
+
 @code {
 
     private List<string> _subscriptionEndpointHashes = [];
     private List<Interest>? _userInterests;
     private List<Category>? _followedCategories;
+    private List<Event>? _followedEvents;
 
     [CascadingParameter] public required Task<AuthenticationState> AuthenticationState { get; set; }
 
@@ -59,6 +78,22 @@
             .Select(i => i.Category)
             .Distinct()
             .ToList();
+
+        var followedEventIds = await Db.EventInterests
+            .AsNoTracking()
+            .Where(i => interestIds.Contains(i.Id))
+            .Select(i => i.EventId)
+            .Distinct()
+            .ToListAsync();
+        if (followedEventIds.Count > 0)
+        {
+            _followedEvents = await Db.Events
+                .AsNoTracking()
+                .Where(e => followedEventIds.Contains(e.Id))
+                .Include(e => e.Interests)
+                .OrderBy(e => e.Start)
+                .ToListAsync();
+        }
 
         _subscriptionEndpointHashes = await Db.PushSubscriptions
             .AsNoTracking()

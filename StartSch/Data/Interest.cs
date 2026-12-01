@@ -27,10 +27,12 @@ public class ShowPostsInCategory : CategoryInterest;
 public class EmailWhenOrderingStartedInCategory : CategoryInterest;
 public class EmailWhenPostPublishedForEvent : EventInterest;
 public class EmailWhenPostPublishedInCategory : CategoryInterest;
+public class EmailWhenTicketSalesStartedForEvent : EventInterest;
 
 public class PushWhenOrderingStartedInCategory : CategoryInterest;
 public class PushWhenPostPublishedForEvent : EventInterest;
 public class PushWhenPostPublishedInCategory : CategoryInterest;
+public class PushWhenTicketSalesStartedForEvent : EventInterest;
 
 public static class InterestQueryableExtensions
 {
@@ -38,5 +40,6 @@ public static class InterestQueryableExtensions
         .Where(s =>
             s.Interest is PushWhenOrderingStartedInCategory
             || s.Interest is PushWhenPostPublishedForEvent
-            || s.Interest is PushWhenPostPublishedInCategory);
+            || s.Interest is PushWhenPostPublishedInCategory
+            || s.Interest is PushWhenTicketSalesStartedForEvent);
 }
