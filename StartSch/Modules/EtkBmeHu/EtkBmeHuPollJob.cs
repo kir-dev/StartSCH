@@ -192,7 +192,11 @@ public class EtkBmeHuPollJob(
                     foreach (var eventContainer in dateContainer.Children.Even())
                     {
                         var a = (IHtmlAnchorElement)eventContainer.FirstElementChild!;
-                        int externalId = int.Parse(a.GetAttribute("href").AsSpan(..^1));
+                        int externalId = int.Parse(
+                            a.GetAttribute("href")!
+                                .RemoveFromStart(EtkBmeHuModule.CurrentEventPathPrefix)
+                                .RemoveFromEnd('/')
+                        );
                         ref var entry = ref CollectionsMarshal.GetValueRefOrAddDefault(
                             externalIdToExternalEvent,
                             externalId,

@@ -9,7 +9,8 @@ public class EtkBmeHuModule : IModule
     public const string Url = "https://etk.bme.hu";
     public const string RssUrl = Url + "/rss";
     public const string CurrentPostUrlPrefix = Url + "/hirek/aktualis/";
-    public const string CurrentEventUrlPrefix = Url + "/hallgatoknak/idopontok/";
+    public const string CurrentEventPathPrefix = "/hallgatoknak/idopontok/";
+    public const string CurrentEventUrlPrefix = Url + CurrentEventPathPrefix;
     public const string CalendarEndpoint = Url + "/calendar-ajax/";
 
     public static void Register(IServiceCollection services)
