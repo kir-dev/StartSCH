@@ -1,0 +1,329 @@
+@page "/contribute"
+
+@layout MainLayout
+
+<div class="contribute-page">
+    <section class="hero html-content">
+        <Title>Közreműködés és visszajelzés</Title>
+        <p>
+            A StartSCH a BME és a Schönherz Kollégium nyílt forráskódú híroldala, amelyet a
+            <a href="https://kir-dev.hu" target="_blank" rel="noopener">Kir-Dev</a> fejleszt és üzemeltet.
+            Bárki be tud segíteni: egy ötlettel, egy hibajelentéssel, kódmódosítással vagy akár
+            infrastruktúra-fejlesztéssel is.
+        </p>
+        <div class="cta-row">
+            <expressive-button
+                href="https://github.com/kir-dev/StartSCH#running-locally"
+                target="_blank"
+                class="small square filled">
+                <md-icon slot="icon">code</md-icon>
+                Fejlesztői útmutató
+            </expressive-button>
+            <expressive-button
+                href="https://github.com/kir-dev/StartSCH/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"
+                target="_blank"
+                class="small square tonal">
+                <md-icon slot="icon">lightbulb</md-icon>
+                Kezdő feladatok
+            </expressive-button>
+            <expressive-button
+                href="/contribute#kir-dev"
+                class="small square tonal">
+                <md-icon slot="icon">groups</md-icon>
+                Csatlakozz a Kir-Devhez
+            </expressive-button>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="typescale-title-large">Visszajelzés és GitHub — mit hol érdemes?</h2>
+        <p class="typescale-body-medium section-intro">
+            Minden ötlet, hibajelentés és fejlesztés a
+            <a href="https://github.com/kir-dev/StartSCH" target="_blank" rel="noopener">GitHub repóban</a>
+            történik. Az alábbi összefoglaló segít eldönteni, melyik felületet használd:
+        </p>
+
+        <div class="grouped-cards">
+            <article class="surface-card">
+                <div class="card-header">
+                    <md-icon class="card-icon">chat</md-icon>
+                    <div>
+                        <h3 class="typescale-title-medium">GitHub Discussions</h3>
+                        <p class="typescale-label-medium card-subtitle">Ötletek, kérdések, új források</p>
+                    </div>
+                </div>
+                <p class="typescale-body-medium">
+                    Ide írj, ha általános visszajelzésed, kérdésed vagy funkcióötleted van, esetleg
+                    hiányolsz egy egyetemi vagy kollégiumi oldalt, amit érdemes lenne bekötni a StartSCH-ra.
+                </p>
+                <div class="card-actions">
+                    <expressive-button
+                        href="https://github.com/kir-dev/StartSCH/discussions"
+                        target="_blank"
+                        trailing-icon
+                        class="extra-small square tonal">
+                        Discussions megnyitása
+                        <md-icon slot="icon">open_in_new</md-icon>
+                    </expressive-button>
+                </div>
+            </article>
+
+            <article class="surface-card">
+                <div class="card-header">
+                    <md-icon class="card-icon">bug_report</md-icon>
+                    <div>
+                        <h3 class="typescale-title-medium">GitHub Issues</h3>
+                        <p class="typescale-label-medium card-subtitle">Hibajelentés és konkrét feladatok</p>
+                    </div>
+                </div>
+                <p class="typescale-body-medium">
+                    Ha valami nem működik megfelelően, elromlott egy szinkronizáló modul, vagy keresel egy
+                    konkrét fejlesztési feladatot. A <code>good first issue</code> és <code>ready</code>
+                    címkéjű issue-k azonnal elkezdhetők.
+                </p>
+                <div class="card-actions">
+                    <expressive-button
+                        href="https://github.com/kir-dev/StartSCH/issues/new"
+                        target="_blank"
+                        trailing-icon
+                        class="extra-small square filled">
+                        Új hibajelentés
+                        <md-icon slot="icon">open_in_new</md-icon>
+                    </expressive-button>
+                    <expressive-button
+                        href="https://github.com/kir-dev/StartSCH/issues"
+                        target="_blank"
+                        class="extra-small square tonal">
+                        Nyitott issue-k
+                    </expressive-button>
+                </div>
+            </article>
+
+            <article class="surface-card">
+                <div class="card-header">
+                    <md-icon class="card-icon">code</md-icon>
+                    <div>
+                        <h3 class="typescale-title-medium">Pull Requestek</h3>
+                        <p class="typescale-label-medium card-subtitle">Kódmódosítások, javítások, új modulok</p>
+                    </div>
+                </div>
+                <p class="typescale-body-medium">
+                    Ha kijavítottál egy hibát vagy megvalósítottál egy funkciót, itt tudod beküldeni.
+                    Nyugodtan nyiss <em>draft</em> pull requestet félkész változtatással is, ha közben
+                    szeretnél visszajelzést kapni.
+                </p>
+                <div class="card-actions">
+                    <expressive-button
+                        href="https://github.com/kir-dev/StartSCH/pulls"
+                        target="_blank"
+                        trailing-icon
+                        class="extra-small square tonal">
+                        Pull requestek
+                        <md-icon slot="icon">open_in_new</md-icon>
+                    </expressive-button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="typescale-title-large">Hogyan járulhatsz hozzá?</h2>
+        <p class="typescale-body-medium section-intro">
+            Kövesd az alábbi folyamatot attól függően, hogy miben szeretnél segíteni:
+        </p>
+
+        <div class="flowchart" aria-label="Közreműködési folyamatábra">
+            <div class="flow-root">
+                <span class="typescale-label-medium flow-badge">Kiindulópont</span>
+                <p class="typescale-title-medium">Visszajelzést adnál vagy fejlesztenél?</p>
+            </div>
+
+            <div class="flow-connector" aria-hidden="true">
+                <md-icon>arrow_downward</md-icon>
+            </div>
+
+            <div class="flow-branches">
+                <div class="flow-branch">
+                    <div class="flow-question typescale-title-small">Ötleted vagy kérdésed van?</div>
+                    <div class="flow-connector" aria-hidden="true">
+                        <md-icon>arrow_downward</md-icon>
+                    </div>
+                    <a
+                        class="flow-node flow-action"
+                        href="https://github.com/kir-dev/StartSCH/discussions"
+                        target="_blank"
+                        rel="noopener">
+                        <span class="typescale-title-small">Indíts egy GitHub Discussiont</span>
+                        <span class="typescale-body-small">Ötletelés, új oldal javaslata, kérdések</span>
+                    </a>
+                </div>
+
+                <div class="flow-branch">
+                    <div class="flow-question typescale-title-small">Hibát találtál?</div>
+                    <div class="flow-connector" aria-hidden="true">
+                        <md-icon>arrow_downward</md-icon>
+                    </div>
+                    <a
+                        class="flow-node flow-action"
+                        href="https://github.com/kir-dev/StartSCH/issues/new"
+                        target="_blank"
+                        rel="noopener">
+                        <span class="typescale-title-small">Nyiss egy GitHub Issue-t</span>
+                        <span class="typescale-body-small">Írd le röviden, mit tapasztaltál</span>
+                    </a>
+                    <div class="flow-connector" aria-hidden="true">
+                        <md-icon>arrow_downward</md-icon>
+                    </div>
+                    <div class="flow-node flow-note typescale-body-small">
+                        Ha kedved van hozzá, magad is megjavíthatod a fejlesztői útvonalon!
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-dev">
+                <div class="flow-question typescale-title-small">Kóddal is hozzájárulnál?</div>
+                <ol class="flow-steps">
+                    <li class="flow-step">
+                        <span class="step-number typescale-label-medium">1</span>
+                        <div>
+                            <div class="typescale-title-small">Válassz egy feladatot</div>
+                            <p class="typescale-body-small">
+                                Nézz szét a
+                                <a href="https://github.com/kir-dev/StartSCH/issues?q=is%3Aissue+is%3Aopen+label%3Aready" target="_blank" rel="noopener"><code>ready</code></a>
+                                vagy
+                                <a href="https://github.com/kir-dev/StartSCH/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22" target="_blank" rel="noopener"><code>good first issue</code></a>
+                                címkéjű issue-k között (vagy hozz létre egy újat).
+                            </p>
+                        </div>
+                    </li>
+                    <li class="flow-step">
+                        <span class="step-number typescale-label-medium">2</span>
+                        <div>
+                            <div class="typescale-title-small">Indítsd el lokálisan</div>
+                            <p class="typescale-body-small">
+                                Klónozd a repót, hozz létre egy <code>feature/...</code> branchet, és futtasd a
+                                <code>dotnet run</code> parancsot (.NET 10 SDK és Bun szükséges; SQLite-tal
+                                konfiguráció nélkül indul).
+                            </p>
+                        </div>
+                    </li>
+                    <li class="flow-step">
+                        <span class="step-number typescale-label-medium">3</span>
+                        <div>
+                            <div class="typescale-title-small">Nyiss egy Pull Requestet</div>
+                            <p class="typescale-body-small">
+                                Pushold a változtatásaidat és nyiss egy PR-t (ha még dolgozol rajta, jelöld
+                                draftként). Egy PR lehetőleg egy funkcióra fókuszáljon.
+                            </p>
+                        </div>
+                    </li>
+                    <li class="flow-step">
+                        <span class="step-number typescale-label-medium">4</span>
+                        <div>
+                            <div class="typescale-title-small">Review és merge</div>
+                            <p class="typescale-body-small">
+                                Kérj review-t; ha minden rendben, squash merge-öljük a <code>main</code>
+                                branchbe. Nem gond, ha nem ismersz minden konvenciót — segítünk!
+                            </p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="kir-dev">
+        <h2 class="typescale-title-large">Csatlakozz a Kir-Devhez — rengeteg a feladat!</h2>
+        <p class="typescale-body-medium section-intro">
+            A Kir-Dev a Schönherz Kollégium webfejlesztő köre. Az összes kódunk nyilvános, így akár már
+            most, előzetes elvárások nélkül bekapcsolódhatsz a fejlesztésbe: válassz egy szimpatikus
+            projektet, klónozd, és küldj egy pull requestet. Valós, több ezer hallgató által használt
+            alkalmazásokon gyakorolhatsz, a munkádat pedig közösségi pontokkal is jutalmazni tudjuk.
+        </p>
+
+        <div class="grouped-cards">
+            <article class="surface-card">
+                <div class="card-header">
+                    <md-icon class="card-icon">newspaper</md-icon>
+                    <h3 class="typescale-title-medium">StartSCH fejlesztés</h3>
+                </div>
+                <p class="typescale-body-medium">
+                    C# / .NET 10, ASP.NET Core, Blazor, Entity Framework Core (PostgreSQL és SQLite), Lit
+                    web komponensek és Material 3 design. Rengeteg ötlet vár megvalósításra: új hír- és
+                    naptárforrás-modulok bekötése, UI/UX finomítások, értesítések és teljesítmény-optimalizálás.
+                </p>
+            </article>
+
+            <article class="surface-card">
+                <div class="card-header">
+                    <md-icon class="card-icon">dns</md-icon>
+                    <h3 class="typescale-title-medium">Infrastruktúra és Kubernetes</h3>
+                </div>
+                <p class="typescale-body-medium">
+                    Ha a DevOps, Linux vagy a felhőtechnológiák érdekelnek, bőven akad feladat a
+                    <a href="https://github.com/kir-dev/k8s" target="_blank" rel="noopener">kir-dev/k8s</a>
+                    körül: alkalmazások Kubernetes-re költöztetése, Argo CD GitOps, CloudNativePG
+                    adatbázisok, Traefik, OpenTelemetry / Grafana monitoring és CI/CD automatizálás.
+                </p>
+            </article>
+
+            <article class="surface-card">
+                <div class="card-header">
+                    <md-icon class="card-icon">volunteer_activism</md-icon>
+                    <h3 class="typescale-title-medium">További Kir-Dev projektek</h3>
+                </div>
+                <p class="typescale-body-medium">
+                    A StartSCH mellett számos más projektet is fejlesztünk és tartunk karban (például
+                    PéK, SCH-Pincér, CMSch). Új fejlesztésekhez jellemzően TypeScript / Node / Next.js
+                    technológiákat használunk, de szükség van Kotlin / Spring Boot, Ruby on Rails és
+                    C# / ASP.NET fejlesztőkre is.
+                </p>
+            </article>
+
+            <article class="surface-card">
+                <div class="card-header">
+                    <md-icon class="card-icon">school</md-icon>
+                    <h3 class="typescale-title-medium">Még nem ismered ezeket a technológiákat?</h3>
+                </div>
+                <p class="typescale-body-medium">
+                    Ne ijedj meg, ha a fenti kifejezések közül bármelyik ismeretlen! Alapozó
+                    tanfolyamainkon mindegyiket elmagyarázzuk, a tananyagok pedig bármikor önállóan is
+                    elérhetők a
+                    <a href="https://tanfolyam.kir-dev.hu" target="_blank" rel="noopener">tanfolyam.kir-dev.hu</a>
+                    oldalon.
+                </p>
+            </article>
+        </div>
+
+        <div class="cta-row" style="margin-top: 16px">
+            <expressive-button
+                href="https://kir-dev.hu"
+                target="_blank"
+                class="small square filled">
+                <md-icon slot="icon">groups</md-icon>
+                kir-dev.hu
+            </expressive-button>
+            <expressive-button
+                href="https://github.com/kir-dev"
+                target="_blank"
+                class="small square tonal">
+                <md-icon slot="icon">code</md-icon>
+                Kir-Dev GitHub
+            </expressive-button>
+            <expressive-button
+                href="https://github.com/kir-dev/k8s"
+                target="_blank"
+                class="small square tonal">
+                <md-icon slot="icon">dns</md-icon>
+                kir-dev/k8s
+            </expressive-button>
+            <expressive-button
+                href="https://tanfolyam.kir-dev.hu"
+                target="_blank"
+                class="small square tonal">
+                <md-icon slot="icon">school</md-icon>
+                Tanfolyamok
+            </expressive-button>
+        </div>
+    </section>
+</div>

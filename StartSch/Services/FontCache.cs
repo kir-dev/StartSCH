@@ -8,6 +8,12 @@ namespace StartSch.Services;
 
 public class FontCache
 {
+    public static IReadOnlyList<string> MaterialIconNames =>
+        FontRequests
+            .Where(r => r.IconNames != null)
+            .SelectMany(r => r.IconNames!)
+            .ToList();
+
     private static List<FontRequest> FontRequests =>
     [
         new()
@@ -41,6 +47,7 @@ public class FontCache
                 "add",
                 "admin_panel_settings",
                 "amend",
+                "arrow_downward",
                 "arrow_forward",
                 "bug_report",
                 "calendar_add_on",
@@ -57,6 +64,7 @@ public class FontCache
                 "confirmation_number",
                 "content_copy",
                 "delete",
+                "dns",
                 "drone",
                 "edit",
                 "edit_calendar",
@@ -64,6 +72,7 @@ public class FontCache
                 "event_upcoming",
                 "explore",
                 "frame_bug",
+                "groups",
                 "help",
                 "history",
                 "home",
@@ -100,6 +109,7 @@ public class FontCache
                 "shopping_cart_off",
                 "takeout_dining",
                 "update",
+                "volunteer_activism",
                 "web_traffic",
             ],
         },
